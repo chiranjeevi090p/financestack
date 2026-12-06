@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Flow — payday money planner</title>
+  <style>
+    :root{--ink:#17231d;--muted:#758078;--line:#e6e9e3;--paper:#fff;--bg:#f6f7f2;--green:#176b4a;--green-soft:#e8f3ec;--amber:#a75c11;--amber-soft:#fff2df;--red:#a43d3d;--shadow:0 12px 36px #1934230c}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:28px 24px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:42px}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:750;letter-spacing:-.04em}.mark{width:34px;height:34px;background:var(--green);color:white;border-radius:11px;display:grid;place-items:center;font-size:19px}.local-tag{font-size:12px;color:var(--muted);background:#edf0e9;padding:7px 11px;border-radius:99px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:27px}.eyebrow{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--green);margin:0 0 8px}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.055em;line-height:1.08;margin:0}.subtitle{color:var(--muted);margin:10px 0 0}.today{color:var(--muted);font-size:13px;white-space:nowrap}.notice{display:flex;gap:11px;padding:13px 15px;border:1px solid #dfe9df;background:#f0f6ee;border-radius:12px;color:#42594a;font-size:13px;margin:0 0 22px}.notice strong{color:#254934}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:18px 20px}.stat-label{font-size:12px;color:var(--muted);font-weight:600}.stat-value{font-size:25px;font-weight:750;letter-spacing:-.04em;margin-top:8px}.stat-note{font-size:12px;color:var(--muted);margin-top:3px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);gap:20px;align-items:start}.panel{padding:21px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel h2{font-size:16px;letter-spacing:-.025em;margin:0}.count{font-size:12px;color:var(--muted)}.list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:13px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.item-title{display:flex;align-items:center;gap:9px;font-weight:700}.dot{width:9px;height:9px;border-radius:50%;background:#c9d9cf;flex:none}.item-meta{font-size:12px;color:var(--muted);margin-top:5px}.item-meta b{font-weight:600;color:#4c5a51}.item-right{text-align:right}.amount{font-weight:750;font-size:17px;letter-spacing:-.03em}.when{font-size:11px;color:var(--muted);margin:1px 0 8px}.actions{display:flex;justify-content:flex-end;gap:6px}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:6px 9px;font-size:11px;font-weight:650}.btn:hover{border-color:#aab8ad}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.danger{color:var(--red)}.badge{display:inline-block;font-size:10px;font-weight:700;border-radius:99px;padding:3px 7px;background:#eef0ec;color:#5d675f}.badge.soon{background:var(--amber-soft);color:var(--amber)}.badge.late{background:#fbe9e7;color:var(--red)}.empty{text-align:center;padding:35px 14px;color:var(--muted);font-size:13px}.empty-icon{font-size:27px;margin-bottom:7px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#5d6a61;font-weight:700}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px 11px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#5a9a77;box-shadow:0 0 0 3px #176b4a18}.form-submit{width:100%;margin-top:14px;padding:10px;border:0;border-radius:9px;background:var(--green);color:white;font-weight:700}.form-submit:hover{background:#10583c}.smallprint{font-size:11px;color:var(--muted);margin:11px 1px 0;line-height:1.5}.footer{margin-top:22px;text-align:center;color:#8a938c;font-size:11px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#1e3026;color:#fff;padding:10px 15px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:760px){.shell{padding:20px 15px 40px}.topbar{margin-bottom:30px}.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:14px 12px}.stat-value{font-size:20px}.stat-note{font-size:10px}.intro{align-items:start;flex-direction:column;gap:8px}.today{white-space:normal}.panel{padding:17px}.item{padding:12px}.item-right{min-width:106px}}
+    @media(max-width:390px){.stats{grid-template-columns:1fr}.stat{display:flex;justify-content:space-between;align-items:center}.stat-value{margin:0}.stat-note{display:none}.item{grid-template-columns:1fr}.item-right{text-align:left;display:flex;justify-content:space-between;align-items:center}.actions{justify-content:flex-start}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><div class="mark">↗</div>flow</div><div class="local-tag">🔒 Stored on this device only</div></header>
+    <section class="intro"><div><p class="eyebrow">Your money, on time</p><h1>Make payday work<br>before bills do.</h1><p class="subtitle">A simple plan for moving money before each automatic debit.</p></div><div class="today" id="today"></div></section>
+    <div class="notice"><span>✦</span><div><strong>Plan ahead, stay in control.</strong> Flow creates reminders only. It never connects to your bank or moves money for you.</div></div>
+    <section class="stats" aria-label="Money overview">
+      <article class="stat"><div><div class="stat-label">To move this month</div><div class="stat-note">Planned transfers still to make</div></div><div class="stat-value" id="total">$0</div></article>
+      <article class="stat"><div><div class="stat-label">Next move-by date</div><div class="stat-note">Give bank transfers time to clear</div></div><div class="stat-value" id="nextDate">—</div></article>
+      <article class="stat"><div><div class="stat-label">Bills covered</div><div class="stat-note">Marked moved or paid</div></div><div class="stat-value" id="covered">0</div></article>
+    </section>
+    <div class="layout">
+      <section class="panel"><div class="panel-head"><h2>Transfer plan</h2><span class="count" id="count"></span></div><div class="list" id="list"></div></section>
+      <section class="panel"><div class="panel-head"><h2>Add an automatic debit</h2></div>
+        <form id="billForm"><div class="form-grid">
+          <div class="field full"><label for="name">Bill or payment</label><input id="name" name="name" placeholder="e.g. Home loan" required maxlength="60"></div>
+          <div class="field"><label for="amount">Amount</label><input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+          <div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option value="USD">USD — $</option><option value="INR">INR — ₹</option><option value="EUR">EUR — €</option><option value="GBP">GBP — £</option><option value="CAD">CAD — $</option><option value="AUD">AUD — $</option><option value="JPY">JPY — ¥</option></select></div>
+          <div class="field"><label for="source">From account</label><input id="source" name="source" placeholder="Salary account" required maxlength="40"></div>
+          <div class="field"><label for="destination">To account</label><input id="destination" name="destination" placeholder="Loan account" required maxlength="40"></div>
+          <div class="field"><label for="due">Auto-debit date</label><input id="due" name="due" type="date" required></div>
+          <div class="field"><label for="lead">Move money (days early)</label><input id="lead" name="lead" type="number" min="0" max="30" value="3" required></div>
+          <div class="field full"><label style="display:flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="monthly" name="monthly" checked style="width:auto"> Repeat every month</label></div>
+        </div><button class="form-submit" type="submit">＋ Add to transfer plan</button></form>
+        <p class="smallprint">Set the move-by buffer to allow for weekends and bank processing. Never enter bank passwords, card numbers, or account credentials here.</p>
+      </section>
+    </div>
+    <footer class="footer">Flow is a planning tool, not financial advice or a banking service. Check balances and scheduled payments with your bank.</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const KEY = 'flow-payday-planner-v1';
+  const $ = (id) => document.getElementById(id);
+  const safeLoad = () => { try { const data = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } };
+  let bills = safeLoad();
+  const localDate = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const parseDate = (iso) => { const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d); };
+  const toISO = (date) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+  const dayDiff = (date) => Math.round((localDate(date) - localDate(new Date())) / 86400000);
+  const addDays = (date, days) => { const result = new Date(date); result.setDate(result.getDate()+days); return result; };
+  const fmtDate = (date, options={month:'short',day:'numeric'}) => new Intl.DateTimeFormat(undefined, options).format(date);
+  const fmtMoney = (amount, currency) => { try { return new Intl.NumberFormat(undefined,{style:'currency',currency,maximumFractionDigits:2}).format(amount); } catch { return `${currency} ${Number(amount).toFixed(2)}`; } };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(bills)); } catch { toast('Could not save data on this device.'); } };
+  let toastTimer;
+  function toast(message){ const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400); }
+  function statusOf(bill){ return bill.status || 'planned'; }
+  function render(){
+    const today=localDate(new Date()); $('today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(today);
+    const active=bills.filter(b=>statusOf(b)!=='paid');
+    const monthStart=new Date(today.getFullYear(),today.getMonth(),1), monthEnd=new Date(today.getFullYear(),today.getMonth()+1,0);
+    const monthlyTotal=active.filter(b=>{const move=addDays(parseDate(b.due),-Number(b.lead));return move>=monthStart&&move<=monthEnd;}).reduce((sum,b)=>sum+Number(b.amount),0);
+    const currencies=[...new Set(active.map(b=>b.currency||'USD'))];
+    $('total').textContent=currencies.length===0?'$0':currencies.length===1?fmtMoney(monthlyTotal,currencies[0]):`${active.length} items`;
+    const pending=active.map(b=>({...b,move: addDays(parseDate(b.due),-Number(b.lead))})).sort((a,b)=>a.move-b.move);
+    if(pending.length){const diff=dayDiff(pending[0].move);$('nextDate').textContent=diff<0?`${Math.abs(diff)}d overdue`:diff===0?'Today':diff===1?'Tomorrow':fmtDate(pending[0].move);}else{$('nextDate').textContent='—';}
+    $('covered').textContent=String(bills.filter(b=>statusOf(b)==='moved'||statusOf(b)==='paid').length);
+    $('count').textContent=`${active.length} upcoming`;
+    const sorted=[...bills].sort((a,b)=>parseDate(a.due)-parseDate(b.due));
+    if(!sorted.length){$('list').innerHTML='<div class="empty"><div class="empty-icon">🗓️</div><strong>Your plan starts here</strong><br>Add an automatic debit to see when to move money.</div>';return;}
+    $('list').innerHTML=sorted.map(b=>{
+      const due=parseDate(b.due), move=addDays(due,-Number(b.lead)), diff=dayDiff(move), status=statusOf(b);
+      const badge=status==='paid'?'<span class="badge">Paid</span>':status==='moved'?'<span class="badge">Moved</span>':diff<0?'<span class="badge late">Move overdue</span>':diff<=3?'<span class="badge soon">Move soon</span>':'<span class="badge">Planned</span>';
+      const moveText=diff<0?`Move-by date passed ${Math.abs(diff)} day${Math.abs(diff)===1?'':'s'} ago`:diff===0?'Move today':`Move by ${fmtDate(move)}`;
+      const button=status==='planned'?`<button class="btn primary" data-action="moved" data-id="${b.id}">Mark moved</button>`:status==='moved'?`<button class="btn primary" data-action="paid" data-id="${b.id}">Mark paid</button>`:b.monthly?`<button class="btn" data-action="next" data-id="${b.id}">Next month</button>`:'';
+      return `<article class="item"><div><div class="item-title"><span class="dot"></span>${escapeHTML(b.name)} ${badge}</div><div class="item-meta">${escapeHTML(b.source)} <b>→</b> ${escapeHTML(b.destination)}<br>Debit ${fmtDate(due,{month:'short',day:'numeric',year:'numeric'})} · ${Number(b.lead)} day${Number(b.lead)===1?'':'s'} buffer</div></div><div class="item-right"><div class="amount">${fmtMoney(Number(b.amount),b.currency||'USD')}</div><div class="when">${moveText}</div><div class="actions">${button}<button class="btn danger" data-action="delete" data-id="${b.id}" aria-label="Delete ${escapeHTML(b.name)}">Delete</button></div></div></article>`;
+    }).join('');
+  }
+  function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  $('billForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);bills.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name:f.get('name').trim(),amount:Number(f.get('amount')),currency:f.get('currency'),source:f.get('source').trim(),destination:f.get('destination').trim(),due:f.get('due'),lead:Number(f.get('lead')),monthly:f.has('monthly'),status:'planned'});save();e.currentTarget.reset();$('lead').value=3;$('monthly').checked=true;render();toast('Added to your transfer plan.');});
+  $('list').addEventListener('click',e=>{const btn=e.target.closest('button[data-action]');if(!btn)return;const b=bills.find(item=>item.id===btn.dataset.id);if(!b)return;switch(btn.dataset.action){case'moved':b.status='moved';toast('Marked as moved.');break;case'paid':b.status='paid';toast('Marked as paid.');break;case'next':{const d=parseDate(b.due);d.setMonth(d.getMonth()+1);if(d.getDate()!==parseDate(b.due).getDate())d.setDate(0);b.due=toISO(d);b.status='planned';toast('Next monthly debit added.');break;}case'delete':bills=bills.filter(item=>item.id!==b.id);toast('Removed from your plan.');break;}save();render();});
+  $('due').value=toISO(addDays(localDate(new Date()),7));render();
+})();
+</script>
+</body>
+</html>
